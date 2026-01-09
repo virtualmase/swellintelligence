@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SWELL_INTELLIGENCE // COMMAND_CENTER</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #0D1117;
+            --bg-card: rgba(22, 27, 34, 0.6);
+            --accent-blue: #00BFFF;
+            --accent-green: #00FF9F;
+            --border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: #E6EDF3;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden; /* Desktop dashboard feel */
+        }
+
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+        /* Sidebar & Layout */
+        .sidebar { width: 260px; border-right: 1px solid var(--border-color); }
+        .main-view { height: 100vh; overflow-y: overlay; }
+
+        /* Glassmorphism */
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+        }
+
+        /* Animations */
+        .scanline {
+            width: 100%; height: 2px;
+            background: rgba(0, 191, 255, 0.05);
+            position: absolute; z-index: 10;
+            animation: scan 6s linear infinite;
+        }
+        @keyframes scan { from { top: 0; } to { top: 100%; } }
+
+        .status-pulse {
+            height: 8px; width: 8px;
+            background-color: var(--accent-green);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--accent-green);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.3; } 100% { opacity: 1; } }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 10px; }
+        
+        .log-entry { animation: slideIn 0.3s ease-out; }
+        @keyframes slideIn { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }
+    </style>
+</head>
+<body class="flex">
+
+    <aside class="sidebar hidden lg:flex flex-col p-6 h-screen bg-black/20">
+        <div class="mb-12">
+            <h1 class="font-mono text-[var(--accent-blue)] font-bold tracking-tighter text-xl uppercase">Swell_Intell</h1>
+            <p class="text-[10px] text-white/30 font-mono tracking-widest">v2.6.0-STABLE</p>
+        </div>
+
+        <nav class="space-y-6 flex-1 text-sm font-mono uppercase tracking-widest">
+            <a href="#" class="flex items-center space-x-3 text-[var(--accent-blue)]">
+                <span>[00]</span> <span>Dashboard</span>
+            </a>
+            <a href="#" class="flex items-center space-x-3 text-white/40 hover:text-white transition-colors">
+                <span>[01]</span> <span>Protocol_Analyze</span>
+            </a>
+            <a href="#" class="flex items-center space-x-3 text-white/40 hover:text-white transition-colors">
+                <span>[02]</span> <span>Sentiment_Forensics</span>
+            </a>
+            <a href="#" class="flex items-center space-x-3 text-white/40 hover:text-white transition-colors">
+                <span>[03]</span> <span>Research_Lab</span>
+            </a>
+            <a href="#" class="flex items-center space-x-3 text-white/40 hover:text-white transition-colors">
+                <span>[04]</span> <span>Access_Logs</span>
+            </a>
+        </nav>
+
+        <div class="pt-6 border-t border-white/5 font-mono text-[10px] text-white/20">
+            <p>OPERATOR: COLLINS_T</p>
+            <p>ID: 882-99-X</p>
+        </div>
+    </aside>
+
+    <section class="flex-1 main-view relative">
+        
+        <header class="h-12 border-b border-white/5 flex items-center justify-between px-8 font-mono text-[10px] uppercase tracking-[0.2em] bg-black/10">
+            <div class="flex items-center space-x-6">
+                <div class="flex items-center space-x-2">
+                    <div class="status-pulse"></div>
+                    <span class="text-[var(--accent-green)]">System_Active</span>
+                </div>
+                <span class="text-white/20">|</span>
+                <span>Latency: <span class="text-white">12ms</span></span>
+                <span>Index: <span class="text-white">74.2</span></span>
+            </div>
+            <div class="hidden md:block">
+                <span>Region: <span class="text-white">US-WEST_SWELL_NODE_01</span></span>
+            </div>
+        </header>
+
+        <div class="p-8 max-w-6xl mx-auto">
+            
+            <div class="mb-16">
+                <p class="font-mono text-xs text-[var(--accent-blue)] mb-2">// INITIALIZING_VISIBILITY_PROTOCOL</p>
+                <h2 class="text-5xl font-bold uppercase tracking-tighter mb-6 leading-none">
+                    Engineering <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-emerald-400">Algorithmic Growth.</span>
+                </h2>
+                
+                <div class="glass-card p-1 flex items-center shadow-2xl overflow-hidden max-w-2xl border-[var(--accent-blue)]/30">
+                    <div class="px-4 font-mono text-[var(--accent-green)] text-sm">SWELL_CMD:></div>
+                    <input type="text" id="terminal-input" placeholder="INPUT_DOMAIN_FOR_SCAN" 
+                        class="bg-transparent border-none outline-none flex-1 font-mono text-sm py-4 text-white uppercase placeholder:text-white/20">
+                    <button id="execute-btn" class="bg-[var(--accent-blue)] text-black px-8 py-4 font-mono font-bold text-xs uppercase hover:bg-white transition-all">
+                        Execute_Handshake
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
+                
+                <div class="lg:col-span-7 glass-card p-6 relative h-[400px] flex flex-col overflow-hidden">
+                    <div class="scanline"></div>
+                    <div class="flex justify-between items-center mb-4 font-mono text-[10px] uppercase tracking-widest text-white/30 border-b border-white/5 pb-2">
+                        <span>Live_Intelligence_Feed</span>
+                        <span>Source: Web_Graph_Monitor</span>
+                    </div>
+                    <div id="event-log" class="flex-1 font-mono text-[11px] space-y-2 overflow-y-auto pr-2">
+                        <p class="text-[var(--accent-green)]">[INIT] Swell Intelligence System v2.6 Ready.</p>
+                        <p class="text-white/40">[INFO] Mapping search nodes for 'high-intent' clusters...</p>
+                        </div>
+                </div>
+
+                <div class="lg:col-span-5 glass-card p-6 flex flex-col justify-center items-center text-center">
+                   <div class="relative w-full h-48 border border-white/5 rounded bg-black/40 mb-4 flex items-center justify-center">
+                        <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(var(--accent-blue) 1px, transparent 1px); background-size: 20px 20px;"></div>
+                        <p class="font-mono text-[10px] text-white/20 uppercase tracking-[0.4em]">Web_Graph_Topology_Visual</p>
+                   </div>
+                   <div class="w-full space-y-3">
+                        <div class="flex justify-between text-[10px] font-mono uppercase">
+                            <span class="text-white/40">Authority_Depth</span>
+                            <span>92.4%</span>
+                        </div>
+                        <div class="w-full bg-white/5 h-1">
+                            <div class="bg-[var(--accent-blue)] h-1" style="width: 92%"></div>
+                        </div>
+                        <div class="flex justify-between text-[10px] font-mono uppercase text-[var(--accent-green)]">
+                            <span>Indexing_Velocity</span>
+                            <span>Optimal</span>
+                        </div>
+                   </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div class="glass-card p-4 hover:border-[var(--accent-blue)] transition-colors cursor-pointer group">
+                    <h4 class="font-mono text-[10px] text-white/30 mb-2">MOD_01</h4>
+                    <p class="font-bold uppercase text-sm group-hover:text-[var(--accent-blue)]">Search_Protocol</p>
+                </div>
+                <div class="glass-card p-4 hover:border-[var(--accent-blue)] transition-colors cursor-pointer group">
+                    <h4 class="font-mono text-[10px] text-white/30 mb-2">MOD_02</h4>
+                    <p class="font-bold uppercase text-sm group-hover:text-[var(--accent-blue)]">Sentiment_Forensics</p>
+                </div>
+                <div class="glass-card p-4 hover:border-[var(--accent-blue)] transition-colors cursor-pointer group">
+                    <h4 class="font-mono text-[10px] text-white/30 mb-2">MOD_03</h4>
+                    <p class="font-bold uppercase text-sm group-hover:text-[var(--accent-blue)]">Arbitrage_Yield</p>
+                </div>
+                <div class="glass-card p-4 hover:border-[var(--accent-blue)] transition-colors cursor-pointer group">
+                    <h4 class="font-mono text-[10px] text-white/30 mb-2">MOD_04</h4>
+                    <p class="font-bold uppercase text-sm group-hover:text-[var(--accent-blue)]">Semantic_Mapping</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <script>
+        const log = document.getElementById('event-log');
+        const input = document.getElementById('terminal-input');
+        const btn = document.getElementById('execute-btn');
+
+        // 1. Live Feed Generator
+        const mockEvents = [
+            { type: 'SUCCESS', msg: 'Keyword node "Enterprise SEO" captured Pos #1.' },
+            { type: 'INFO', msg: 'Crawl algorithm detected 1.2k new semantic relationships.' },
+            { type: 'WARN', msg: 'Algorithm flux detected in Search_Cluster_B.' },
+            { type: 'DEPLOY', msg: 'Backlink velocity protocol synced for Client_Node_8.' },
+            { type: 'SUCCESS', msg: 'Sentiment forensic scan complete: 94% Positive.' }
+        ];
+
+        function addLog(type, msg) {
+            const colors = {
+                'SUCCESS': 'text-[var(--accent-green)]',
+                'INFO': 'text-white/40',
+                'WARN': 'text-yellow-500',
+                'DEPLOY': 'text-[var(--accent-blue)]'
+            };
+            const entry = document.createElement('p');
+            entry.className = `log-entry ${colors[type] || 'text-white'}`;
+            entry.innerHTML = `[${type}] ${msg}`;
+            log.prepend(entry); // Newest at top
+            
+            if (log.children.length > 15) log.removeChild(log.lastChild);
+        }
+
+        setInterval(() => {
+            const event = mockEvents[Math.floor(Math.random() * mockEvents.length)];
+            addLog(event.type, event.msg);
+        }, 4000);
+
+        // 2. Terminal Command Execution
+        btn.addEventListener('click', executeScan);
+        input.addEventListener('keypress', (e) => { if (e.key === 'Enter') executeScan(); });
+
+        function executeScan() {
+            const domain = input.value;
+            if (!domain) return;
+            
+            addLog('DEPLOY', `INITIATING_SCAN: ${domain}`);
+            input.value = '';
+            
+            const steps = [
+                "ESTABLISHING_HANDSHAKE...",
+                "INJECTING_SEARCH_PROXIES...",
+                "CALCULATING_SWELL_INDEX...",
+                "SCAN_COMPLETE: DATA_SYNCED_TO_DASHBOARD."
+            ];
+
+            steps.forEach((step, i) => {
+                setTimeout(() => {
+                    addLog('INFO', `>> ${step}`);
+                }, (i + 1) * 700);
+            });
+        }
+    </script>
+</body>
+</html>
